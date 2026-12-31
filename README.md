@@ -30,7 +30,10 @@ Your resume is `public/files/ebubechukwu-ugbor-cv.pdf`. Replace the file to upda
 
 When you replace an image, give the new file a new name and update its path in `content/`. With the same name, the old picture can keep showing for a few hours.
 
-Before you deploy, set `url` in `content/site.ts` to your live address so social previews work.
+## Going live
+
+The site is at https://3bube.vercel.app. Every push to `main` goes live by itself in about a minute.
+Vercel fills in the address used for social previews.
 
 ## Contact form
 
