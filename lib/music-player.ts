@@ -1,84 +1,87 @@
 import { music } from '@/content/music';
 
-/** One player for the whole site, so the music carries on from page to page. */
-let player: { audio: HTMLAudioElement; context: AudioContext; volume: GainNode } | null = null;
-let playing = false;
-let autoPlayTried = false;
-let pauseTimer: ReturnType<typeof setTimeout> | undefined;
-const listeners = new Set<() => void>();
-
 /** Remembers visitors who turned the music off, so it doesn't start on their next visit. */
 const STORAGE_KEY = 'music';
 
+/** The moments when a browser may allow sound. iPhones allow it from the first touch, even a scroll. */
+const INTERACTIONS = ['pointerdown', 'pointerup', 'keydown'] as const;
+
+/** One player for the whole site, so the music carries on from page to page. */
+let audio: HTMLAudioElement | null = null;
+let playing = false;
+let autoPlayTried = false;
+let fadeTimer: ReturnType<typeof setInterval> | undefined;
+const listeners = new Set<() => void>();
+
 function setPlaying(value: boolean) {
+  if (playing === value) return;
   playing = value;
   for (const listener of listeners) listener();
 }
 
-function createPlayer() {
-  const audio = new Audio();
+function getAudio() {
+  if (audio) return audio;
+  const player = new Audio();
   // Download nothing until it actually plays.
-  audio.preload = 'none';
-  audio.src = music.src;
-  audio.loop = true;
-
-  // iPhones ignore `audio.volume`, so the loudness is set here instead.
-  const context = new AudioContext();
-  const volume = new GainNode(context, { gain: 0 });
-  context.createMediaElementSource(audio).connect(volume).connect(context.destination);
+  player.preload = 'none';
+  player.src = music.src;
+  player.loop = true;
 
   // Stay quiet while the visitor is in another tab.
   document.addEventListener('visibilitychange', () => {
     if (!playing) return;
-    if (document.hidden) audio.pause();
-    else start();
+    if (document.hidden) player.pause();
+    else player.play().catch(handleBlocked);
   });
 
-  return { audio, context, volume };
+  audio = player;
+  return player;
 }
 
-function start() {
-  if (!player) return;
-  player.context.resume();
-  player.audio.play().catch((error: DOMException) => {
-    // AbortError only means it was paused again before it had loaded.
-    if (error.name !== 'AbortError') setPlaying(false);
-  });
+function handleBlocked(error: DOMException) {
+  // AbortError only means it was paused again before it had loaded.
+  if (error.name !== 'AbortError') setPlaying(false);
 }
 
-function fadeTo(level: number, seconds: number) {
-  if (!player) return;
-  const { gain } = player.volume;
-  const now = player.context.currentTime;
-  gain.cancelScheduledValues(now);
-  gain.setValueAtTime(gain.value, now);
-  gain.linearRampToValueAtTime(level, now + seconds);
+/** Changes the volume bit by bit. iPhones keep it at 1, so there it just waits and then finishes. */
+function fadeTo(level: number, seconds: number, onDone?: () => void) {
+  const player = getAudio();
+  const from = player.volume;
+  const startTime = performance.now();
+  clearInterval(fadeTimer);
+  fadeTimer = setInterval(() => {
+    const progress = Math.min(1, (performance.now() - startTime) / (seconds * 1000));
+    player.volume = from + (level - from) * progress;
+    if (progress < 1) return;
+    clearInterval(fadeTimer);
+    onDone?.();
+  }, 50);
 }
 
-function turnOn(fadeSeconds: number) {
-  player ??= createPlayer();
-  stopWaiting();
-  clearTimeout(pauseTimer);
-  setPlaying(true);
-  start();
-  fadeTo(music.volume, fadeSeconds);
-}
+function tryToStart(event?: Event) {
+  // The music button does its own thing.
+  if (event?.target instanceof Element && event.target.closest('[data-music-toggle]')) return;
+  if (playing || document.hidden) return;
 
-function onFirstInteraction(event: Event) {
-  // The music button does its own thing, and some keys (like Escape) don't unlock sound.
-  const onButton = event.target instanceof Element && event.target.closest('[data-music-toggle]');
-  if (onButton || navigator.userActivation?.hasBeenActive === false) return;
-  turnOn(5);
+  const player = getAudio();
+  player.play().then(
+    () => {
+      stopWaiting();
+      setPlaying(true);
+    },
+    () => {
+      // Not allowed yet, so the next touch or key press tries again.
+    },
+  );
 }
 
 function stopWaiting() {
-  document.removeEventListener('pointerup', onFirstInteraction);
-  document.removeEventListener('keydown', onFirstInteraction);
+  for (const type of INTERACTIONS) document.removeEventListener(type, tryToStart);
 }
 
 /**
- * Starts the music as early as the browser allows. Most block sound until the visitor clicks, taps
- * or presses a key, so if it can't start right away it starts then.
+ * Starts the music as early as the browser allows. Most block sound until the visitor touches the
+ * page or presses a key, so if it can't start right away it starts then.
  */
 export function autoPlayMusic() {
   if (autoPlayTried) return;
@@ -89,15 +92,8 @@ export function autoPlayMusic() {
     // Storage is blocked, so there is no saved choice.
   }
 
-  document.addEventListener('pointerup', onFirstInteraction);
-  document.addEventListener('keydown', onFirstInteraction);
-
-  // The sound system only reaches "running" here if the browser allows sound without a click.
-  player ??= createPlayer();
-  const { context } = player;
-  setTimeout(() => {
-    if (context.state === 'running' && !playing && !document.hidden) turnOn(5);
-  }, 500);
+  for (const type of INTERACTIONS) document.addEventListener(type, tryToStart);
+  tryToStart();
 }
 
 export function toggleMusic() {
@@ -109,14 +105,14 @@ export function toggleMusic() {
     // Storage is blocked, so the choice only lasts until the page is closed.
   }
 
+  stopWaiting();
+  setPlaying(turningOn);
+  const player = getAudio();
   if (turningOn) {
-    turnOn(2);
-  } else if (player) {
-    const { audio } = player;
-    clearTimeout(pauseTimer);
-    setPlaying(false);
-    fadeTo(0, 0.8);
-    pauseTimer = setTimeout(() => audio.pause(), 900);
+    player.play().catch(handleBlocked);
+    fadeTo(1, 1);
+  } else {
+    fadeTo(0, 0.6, () => player.pause());
   }
 }
 
