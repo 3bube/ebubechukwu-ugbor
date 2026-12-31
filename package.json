@@ -9,15 +9,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@vercel/analytics": "2.0.1",
+    "motion": "12.23.24",
     "next": "16.5.1",
     "react": "19.2.0",
-    "react-dom": "19.2.0",
-    "motion": "12.23.24"
+    "react-dom": "19.2.0"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
     "@types/node": "22.18.0",
     "@types/react": "19.2.0",
-    "@types/react-dom": "19.2.0"
+    "@types/react-dom": "19.2.0",
+    "typescript": "5.9.3"
   }
 }

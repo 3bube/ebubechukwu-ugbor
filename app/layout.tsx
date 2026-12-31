@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Grain } from '@/components/layout/grain';
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </noscript>
         <MotionProvider>{children}</MotionProvider>
         <Grain />
+        <Analytics />
       </body>
     </html>
   );

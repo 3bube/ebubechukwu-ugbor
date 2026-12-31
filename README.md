@@ -35,6 +35,8 @@ When you replace an image, give the new file a new name and update its path in `
 The site is at https://3bube.vercel.app. Every push to `main` goes live by itself in about a minute.
 Vercel fills in the address used for social previews.
 
+Visitor numbers are in the Analytics tab of the project on Vercel. Only the live site is counted.
+
 ## Contact form
 
 Submitting opens the visitor's email app with their answers filled in, addressed to the email in
