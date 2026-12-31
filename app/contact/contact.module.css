@@ -1,0 +1,25 @@
+.contact {
+  padding: 0 var(--gutter);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60%;
+  align-items: start;
+  margin-top: 80px;
+}
+
+@media (max-width: 1024px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 699px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 32px;
+  }
+}

@@ -1,0 +1,75 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.wave {
+  width: 24px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.wave path {
+  /* Not quite 0, because browsers skip a line with no height. */
+  transform: scaleY(0.01);
+  transform-origin: 0 6px;
+  transition: transform 0.4s var(--ease-roll);
+}
+
+.toggle:hover .wave path {
+  transform: scaleY(0.4);
+}
+
+.toggle[aria-pressed='true'] .wave path {
+  transform: none;
+  animation: drift 1.2s linear infinite;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(12px);
+  }
+}
+
+.note {
+  display: none;
+}
+
+/* Phones show a music note, which turns into the zigzag. The extra size makes it easier to tap. */
+@media (max-width: 699px) {
+  .toggle {
+    justify-content: center;
+    width: 36px;
+    height: 44px;
+  }
+
+  .label,
+  .wave {
+    display: none;
+  }
+
+  .note {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+
+  .toggle[aria-pressed='true'] .wave {
+    display: block;
+  }
+
+  .toggle[aria-pressed='true'] .note {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle[aria-pressed='true'] .wave path {
+    animation: none;
+  }
+}

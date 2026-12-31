@@ -1,0 +1,139 @@
+.nav {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 76px;
+  padding: 24px;
+  color: var(--nav);
+  /* A light colour on "difference" always contrasts with whatever scrolls underneath. */
+  mix-blend-mode: difference;
+  font-size: 16px;
+}
+
+.fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 120px;
+}
+
+.group:last-child {
+  gap: 48px;
+}
+
+.home {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.arrow {
+  width: 14px;
+  height: 12px;
+  transform: rotate(180deg);
+}
+
+.details {
+  display: contents;
+}
+
+.phoneTime {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .group,
+  .group:last-child {
+    gap: 32px;
+  }
+}
+
+/* Phones have no room for both the role and the clock, so the two take turns. */
+@media (max-width: 699px) {
+  .nav {
+    height: 52px;
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .group {
+    gap: 20px;
+  }
+
+  .group:last-child {
+    gap: 8px;
+  }
+
+  .details {
+    position: relative;
+    display: block;
+    /* Wide enough for the city and time, which are positioned on top. */
+    min-width: 116px;
+    height: 20px;
+    overflow: clip;
+  }
+
+  .role,
+  .phoneTime {
+    display: block;
+    transform-origin: 0 0;
+    white-space: nowrap;
+    animation: take-turns 7s var(--ease-roll) infinite;
+  }
+
+  .phoneTime {
+    position: absolute;
+    inset: 0;
+    animation-delay: -3.5s;
+  }
+
+  .desktopTime {
+    display: none;
+  }
+}
+
+/* On small phones the home page only fits your name and the two buttons. */
+@media (max-width: 380px) {
+  .nav:not(.fixed) .details {
+    display: none;
+  }
+}
+
+@keyframes take-turns {
+  0%,
+  42% {
+    transform: none;
+  }
+
+  50%,
+  50.01% {
+    transform: translateY(-120%) skewY(-12deg);
+  }
+
+  50.02%,
+  92% {
+    transform: translateY(120%) skewY(12deg);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@media (max-width: 699px) and (prefers-reduced-motion: reduce) {
+  .role {
+    animation: none;
+  }
+
+  .phoneTime {
+    display: none;
+  }
+}

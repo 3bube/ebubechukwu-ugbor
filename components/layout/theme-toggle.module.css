@@ -1,0 +1,48 @@
+.toggle {
+  position: relative;
+  display: grid;
+  place-items: center end;
+  width: 32px;
+  height: 28px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.4s var(--ease-roll);
+}
+
+.toggle:hover .dot {
+  transform: scale(1.2);
+}
+
+/* On phones the dot sits in a switch. */
+@media (max-width: 699px) {
+  .toggle {
+    place-items: center start;
+    height: 18px;
+    padding: 0 2px;
+  }
+
+  .toggle::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 32px;
+    background: currentColor;
+    opacity: 0.16;
+  }
+
+  .toggle:hover .dot {
+    transform: none;
+  }
+
+  :global(:root:not([data-theme='light'])) .toggle .dot {
+    transform: translateX(14px);
+  }
+}

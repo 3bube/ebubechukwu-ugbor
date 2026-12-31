@@ -1,0 +1,6 @@
+.phrase {
+  padding-right: 0.25em;
+  font-size: var(--text-marquee);
+  line-height: 1.2;
+  white-space: nowrap;
+}

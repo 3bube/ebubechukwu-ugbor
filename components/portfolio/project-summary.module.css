@@ -1,0 +1,58 @@
+.summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 80px;
+}
+
+.text {
+  width: 35%;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 40%;
+}
+
+.facts dt {
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+
+.link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+  .summary {
+    padding: 0 48px;
+  }
+
+  .text {
+    width: 45%;
+  }
+
+  .facts {
+    width: 30%;
+  }
+}
+
+@media (max-width: 699px) {
+  .summary {
+    flex-direction: column;
+    gap: 32px;
+    padding: 0 16px;
+  }
+
+  .text,
+  .facts {
+    width: 100%;
+  }
+
+  .facts dt {
+    margin-bottom: 4px;
+  }
+}

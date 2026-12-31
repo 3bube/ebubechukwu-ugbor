@@ -1,0 +1,42 @@
+.stack {
+  align-items: center;
+}
+
+.ticker {
+  mask-image: linear-gradient(to right, transparent, #000 12.5%, #000 87.5%, transparent);
+}
+
+.tile {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-right: 16px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+@media (max-width: 699px) {
+  .stack {
+    padding: 16px;
+  }
+
+  .tile {
+    width: 48px;
+    height: 48px;
+    margin-right: 8px;
+    border-radius: 12px;
+  }
+
+  .logo {
+    width: 24px;
+    height: 24px;
+  }
+}

@@ -1,0 +1,11 @@
+.title {
+  max-width: 70%;
+  font-size: var(--text-heading);
+  line-height: 1.2;
+}
+
+@media (max-width: 1024px) {
+  .title {
+    max-width: 100%;
+  }
+}

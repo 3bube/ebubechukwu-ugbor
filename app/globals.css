@@ -1,0 +1,161 @@
+/* Breakpoints: phone up to 699px, tablet up to 1024px, desktop up to 1439px, wide above. */
+
+:root {
+  /* Dark unless the visitor picks light with the switch in the nav. */
+  color-scheme: dark;
+
+  /* Colours from the portrait: the wood wall, the maroon and cream shirt, the green leaves. */
+  --page: light-dark(#f5eadb, #2b130d);
+  --ink: light-dark(#3b1a1c, #f6ead9);
+  --maroon: #5d3036;
+  /* See-through in the dark, so the name behind the About card glows. */
+  --maroon-glass: light-dark(#5d3036, rgb(93 48 54 / 0.8));
+  --maroon-hover: #6b3a41;
+  --leaf: #a9c934;
+  --leaf-hover: #b8d74b;
+  --on-leaf: #1d2607;
+
+  --surface: light-dark(rgb(59 26 28 / 0.09), rgb(246 234 217 / 0.09));
+  --surface-hover: light-dark(rgb(59 26 28 / 0.04), rgb(246 234 217 / 0.05));
+  --field: light-dark(rgb(59 26 28 / 0.07), rgb(246 234 217 / 0.1));
+  --edge: light-dark(rgb(59 26 28 / 0.03), rgb(246 234 217 / 0.07));
+  --placeholder: light-dark(rgb(59 26 28 / 0.6), rgb(246 234 217 / 0.6));
+  --available: var(--leaf);
+  /* The nav is blended with "difference". These come out as --ink on top of --page. */
+  --nav: light-dark(#bad0bf, #ffdcc7);
+
+  --font-body: var(--font-sans), system-ui, sans-serif;
+  --font-title: var(--font-display), var(--font-sans), system-ui, sans-serif;
+
+  /* Type scale: size / line height come in pairs. */
+  --text-xs: 14px;
+  --text-sm: 16px;
+  --text-md: 20px;
+  --text-link: 26px;
+  --text-heading: 48px;
+  --text-marquee: 80px;
+  --text-display: 160px;
+
+  --gutter: 32px;
+  --max-width: 1920px;
+  --ease-roll: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Maroon panels look the same in both themes, so everything on them uses the light colours. */
+.on-maroon {
+  --ink: #f6ead9;
+  --field: rgb(246 234 217 / 0.1);
+  --edge: rgb(246 234 217 / 0.07);
+  --placeholder: rgb(246 234 217 / 0.65);
+
+  color: var(--ink);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (max-width: 1439px) {
+  :root {
+    --text-display: 130px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --text-sm: 14px;
+    --text-md: 18px;
+    --text-link: 22px;
+    --text-heading: 36px;
+    --text-marquee: 56px;
+    --text-display: 100px;
+    --gutter: 24px;
+  }
+}
+
+@media (max-width: 699px) {
+  :root {
+    --text-md: 16px;
+    --text-link: 20px;
+    --text-heading: 26px;
+    --text-marquee: 40px;
+    --text-display: 48px;
+    --gutter: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  /* Positioned so the grain covers the full page height. */
+  position: relative;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,39 @@
+.zigzag {
+  --tile: 56px;
+
+  display: flex;
+  height: 24px;
+  overflow: clip;
+}
+
+/* One tile wider than its box. Moving it by exactly one tile makes the loop seamless. */
+.zigzag::before {
+  content: '';
+  flex: none;
+  width: calc(100% + var(--tile));
+  margin-left: calc(var(--tile) * -1);
+  background: currentColor;
+  mask: url('/images/zigzag.svg') 0 0 / var(--tile) 24px repeat-x;
+  animation: drift 3s linear infinite;
+}
+
+.rows {
+  height: auto;
+}
+
+/* Whole rows only, so the last one is never cut off. */
+.rows::before {
+  mask: url('/images/zigzag-rows.svg') 0 0 / var(--tile) var(--tile) repeat round;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(var(--tile));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zigzag::before {
+    animation: none;
+  }
+}

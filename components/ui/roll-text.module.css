@@ -1,0 +1,35 @@
+.roll {
+  position: relative;
+  display: block;
+  overflow: clip;
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  transition: transform 0.5s var(--ease-roll);
+}
+
+.next {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  transform: skewY(12deg);
+}
+
+@media (hover: hover) {
+  :global(:is(a, button):hover) .current {
+    transform: translateY(-100%) skewY(-12deg);
+  }
+
+  :global(:is(a, button):hover) .next {
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    transition: none;
+  }
+}

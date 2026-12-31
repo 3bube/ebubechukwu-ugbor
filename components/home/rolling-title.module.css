@@ -1,0 +1,50 @@
+.window {
+  position: absolute;
+  inset: 0 16px auto;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  overflow: clip;
+  /* Room for letters that hang below the line. */
+  padding-bottom: 0.15em;
+  font-family: var(--font-title);
+  /* Shrinks to fit a long name on narrow screens. */
+  font-size: min(var(--text-display), 10vw);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.title {
+  display: flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  gap: 0.2em;
+  transform: translateY(190%) skewY(12deg);
+  transition: transform 0.7s var(--ease-roll);
+}
+
+.name {
+  transform: translateY(-190%) skewY(12deg);
+}
+
+.active {
+  transform: none;
+}
+
+.wave {
+  width: 0.7em;
+  height: 0.7em;
+}
+
+@media (max-width: 699px) {
+  .window {
+    font-size: min(var(--text-display), 8.8vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title {
+    transition: none;
+  }
+}

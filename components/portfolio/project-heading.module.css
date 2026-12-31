@@ -1,0 +1,28 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 0 var(--gutter);
+}
+
+.title {
+  font-size: var(--text-heading);
+  line-height: 1.2;
+}
+
+.category {
+  margin-top: 12px;
+  font-size: var(--text-md);
+  line-height: 1.2;
+  opacity: 0.7;
+}
+
+@media (max-width: 699px) {
+  .heading {
+    gap: 32px;
+  }
+
+  .category {
+    margin-top: 8px;
+  }
+}

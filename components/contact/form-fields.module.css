@@ -1,0 +1,96 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--field);
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.input::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+.input:focus-visible {
+  outline-width: 1px;
+  outline-offset: 0;
+}
+
+textarea.input {
+  display: block;
+  height: 140px;
+  resize: vertical;
+}
+
+.group {
+  min-width: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.control {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  appearance: none;
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--maroon);
+  cursor: pointer;
+}
+
+.control[type='radio'] {
+  border-radius: 50%;
+}
+
+.control:checked {
+  background: var(--ink);
+}
+
+.control[type='checkbox']:checked::before {
+  content: '';
+  width: 6px;
+  height: 10px;
+  margin-top: -2px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.control[type='radio']:checked::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (max-width: 699px) {
+  .field {
+    gap: 8px;
+  }
+}

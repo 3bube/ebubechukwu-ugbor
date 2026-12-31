@@ -1,0 +1,18 @@
+.portfolio {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 0 var(--gutter) 40px;
+}
+
+@media (max-width: 1024px) {
+  .portfolio {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 699px) {
+  .portfolio {
+    gap: 24px;
+  }
+}

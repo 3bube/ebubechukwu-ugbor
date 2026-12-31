@@ -1,0 +1,14 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: clip;
+}
+
+.image {
+  position: absolute;
+  inset: -15% -5%;
+}
+
+.image img {
+  object-fit: cover;
+}

@@ -1,0 +1,40 @@
+.marquee {
+  width: 100%;
+  overflow: clip;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide var(--duration) linear infinite;
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Content is smaller here, so a shorter loop keeps the same speed. */
+@media (max-width: 1024px) {
+  .track {
+    animation-duration: calc(var(--duration) * 0.7);
+  }
+}
+
+@media (max-width: 699px) {
+  .track {
+    animation-duration: calc(var(--duration) * 0.5);
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation-play-state: paused;
+  }
+}

@@ -1,0 +1,9 @@
+.localTime {
+  display: flex;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.pending {
+  visibility: hidden;
+}

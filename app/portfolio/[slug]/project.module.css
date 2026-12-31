@@ -1,0 +1,11 @@
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+@media (max-width: 699px) {
+  .project {
+    gap: 48px;
+  }
+}

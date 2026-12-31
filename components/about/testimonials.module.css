@@ -1,0 +1,60 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding: 0 var(--gutter);
+}
+
+.quote::before {
+  content: '❛❛';
+  display: block;
+  height: 30px;
+  margin-bottom: 24px;
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.quote {
+  font-size: 24px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.author {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.company {
+  opacity: 0.7;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quote {
+    font-size: 20px;
+  }
+
+  .quote::before {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 699px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quote {
+    font-size: 18px;
+  }
+
+  .quote::before {
+    font-size: 26px;
+  }
+}

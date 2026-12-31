@@ -1,0 +1,132 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 16px auto 0;
+  padding: 0 16px 16px;
+}
+
+.grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  flex: 1;
+  grid-template-areas:
+    'about portfolio portfolio portfolio'
+    'contact contact avatar side';
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(240px, 1fr));
+  gap: 16px;
+  padding-top: 100px;
+}
+
+.about,
+.contact {
+  --card: var(--maroon);
+  --card-hover: var(--maroon-hover);
+}
+
+.extra {
+  --card: var(--leaf);
+  --card-hover: var(--leaf-hover);
+
+  color: var(--on-leaf);
+}
+
+.about {
+  --card: var(--maroon-glass);
+
+  grid-area: about;
+}
+
+.portfolio {
+  grid-area: portfolio;
+}
+
+.contact {
+  grid-area: contact;
+}
+
+.avatar {
+  grid-area: avatar;
+}
+
+.note {
+  position: absolute;
+  inset: 32px 32px auto;
+  font-size: 24px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.stripes {
+  position: absolute;
+  inset: 20px 0 88px;
+}
+
+.side {
+  display: grid;
+  grid-area: side;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1439px) {
+  .grid {
+    padding-top: 80px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-areas:
+      'about about about portfolio portfolio portfolio'
+      'contact contact contact contact avatar avatar'
+      'stack stack stack extra extra extra';
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(180px, 1fr));
+    padding-top: 60px;
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .stack {
+    grid-area: stack;
+  }
+
+  .extra {
+    grid-area: extra;
+  }
+}
+
+@media (max-width: 699px) {
+  .hero {
+    margin-top: 38px;
+  }
+
+  .grid {
+    grid-template-areas:
+      'about about'
+      'portfolio portfolio'
+      'contact avatar'
+      'stack extra';
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(130px, 1.25fr)) minmax(104px, 1fr);
+    gap: 12px;
+    padding-top: 30px;
+  }
+
+  .note {
+    inset: 24px 24px auto;
+    font-size: 20px;
+  }
+
+  .stripes {
+    inset: 14px 0 60px;
+  }
+}

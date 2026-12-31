@@ -1,0 +1,8 @@
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: url('/images/grain.png') 0 0 / 64px;
+  opacity: 0.08;
+  pointer-events: none;
+}

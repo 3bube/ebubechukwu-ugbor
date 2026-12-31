@@ -1,0 +1,12 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.reframer
+.reframer-build.log
+.vercel
+.env*
+# Notes from the clone.
+REFRAMER_REPORT.md
+reframer-report.json
+.DS_Store

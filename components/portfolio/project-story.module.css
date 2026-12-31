@@ -1,0 +1,37 @@
+.story {
+  padding: 0 80px;
+}
+
+.chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40%;
+}
+
+@media (max-width: 1024px) {
+  .story {
+    padding: 0 48px;
+  }
+}
+
+@media (max-width: 699px) {
+  .story {
+    padding: 0 16px;
+  }
+
+  .chapters {
+    gap: 48px;
+  }
+
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
