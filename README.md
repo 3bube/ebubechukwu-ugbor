@@ -47,6 +47,7 @@ Submitting opens the visitor's email app with their answers filled in, addressed
 
 - `app/`: one folder per route. `portfolio/[slug]` builds every project page.
 - `lib`: plays the background music. The track and its credit are in `content/music.ts`.
+- `hooks`: `use-play-music.ts` starts the music when a home card is clicked.
 - `components/layout`: nav, music button, footer, theme toggle, clock and page frame.
 - `components/ui`: shared pieces such as tickers, text effects and parallax images.
 - `components/home`, `about`, `contact`, `portfolio`: sections of each page.

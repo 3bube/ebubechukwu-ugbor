@@ -96,6 +96,14 @@ export function autoPlayMusic() {
   tryToStart();
 }
 
+/** Browsers only allow sound after a click or key press, so call this from a click handler. */
+export function startMusic() {
+  stopWaiting();
+  setPlaying(true);
+  getAudio().play().catch(handleBlocked);
+  fadeTo(1, 1);
+}
+
 export function toggleMusic() {
   const turningOn = !playing;
   try {
@@ -105,14 +113,11 @@ export function toggleMusic() {
     // Storage is blocked, so the choice only lasts until the page is closed.
   }
 
-  stopWaiting();
-  setPlaying(turningOn);
-  const player = getAudio();
   if (turningOn) {
-    player.play().catch(handleBlocked);
-    fadeTo(1, 1);
+    startMusic();
   } else {
-    fadeTo(0, 0.6, () => player.pause());
+    setPlaying(false);
+    fadeTo(0, 0.6, () => getAudio().pause());
   }
 }
 
